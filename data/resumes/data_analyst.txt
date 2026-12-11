@@ -1,0 +1,22 @@
+SAMPLE RESUME (fictional) - Data / Business Analyst Intern candidate
+
+EDUCATION
+B.S. Economics, minor in Information Systems, expected May 2027
+
+SKILLS
+Excel (pivot tables, VLOOKUP, macros), SQL, Tableau, Power BI, Python (pandas), Google Sheets
+Reporting and dashboards, data cleaning, requirements gathering, stakeholder communication
+
+EXPERIENCE
+Business Analyst Intern, regional health insurer (Summer 2026)
+- Built Power BI dashboards that track claim processing times for the operations team
+- Gathered requirements from four department leads and documented them as user stories in Jira
+- Automated a weekly Excel report with macros, saving the team about five hours a week
+
+Student Assistant, university budget office (2025 - present)
+- Reconciled departmental spending in Excel and flagged variances for review
+- Wrote SQL queries to pull enrollment and budget data for quarterly reports
+
+PROJECTS
+City Bike-Share Usage Analysis - SQL, Tableau
+- Analyzed 1M trips to find station imbalances; published an interactive Tableau dashboard

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Rating {{ i + 1 }}/{{ n }}{% endblock %}
+{% block content %}
+<div class="label-top">
+  <a href="{{ url_for('label_home', rater=rater) }}">&larr; All resumes</a>
+  <span><b>{{ resume_id.replace('_', ' ') }}</b> &middot; posting {{ i + 1 }} of {{ n }} &middot; {{ done }} rated</span>
+  <div class="bar wide"><i style="width: {{ (done / n * 100)|round }}%"></i></div>
+</div>
+<div class="grid2 label-grid">
+  <section class="card scroll">
+    <h3>Candidate resume</h3>
+    <div class="posting-text">{{ resume_text }}</div>
+  </section>
+  <section class="card scroll">
+    <h2>{{ posting.title }}</h2>
+    <p class="muted">{{ posting.company or 'Company not listed' }}{% if posting.location %} &middot; {{ posting.location }}{% endif %}</p>
+    <div class="posting-text">{{ posting_text }}</div>
+  </section>
+</div>
+<form method="post" class="grade-bar card">
+  <input type="hidden" name="posting_id" value="{{ posting.id }}">
+  <input type="hidden" name="next_i" value="{{ next_i }}">
+  <span>How relevant is this posting for this candidate?{% if current is not none %} <span class="muted">(current: {{ current }})</span>{% endif %}</span>
+  <button class="btn grade g0{% if current == '0' %} on{% endif %}" name="grade" value="0" accesskey="0">0 &middot; Not relevant</button>
+  <button class="btn grade g1{% if current == '1' %} on{% endif %}" name="grade" value="1" accesskey="1">1 &middot; Somewhat</button>
+  <button class="btn grade g2{% if current == '2' %} on{% endif %}" name="grade" value="2" accesskey="2">2 &middot; Very relevant</button>
+  <span class="nav">
+    {% if i > 0 %}<a href="{{ url_for('label_item', rater=rater, resume_id=resume_id, i=i - 1) }}">&larr; prev</a>{% endif %}
+    {% if i + 1 < n %}<a href="{{ url_for('label_item', rater=rater, resume_id=resume_id, i=i + 1) }}">next &rarr;</a>{% endif %}
+  </span>
+</form>
+<script>
+document.addEventListener('keydown', e => {
+  if (['0','1','2'].includes(e.key) && !e.target.closest('input,textarea')) {
+    document.querySelector('button.grade.g' + e.key).click();
+  }
+});
+</script>
+{% endblock %}

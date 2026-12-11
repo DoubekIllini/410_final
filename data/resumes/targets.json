@@ -1,0 +1,13 @@
+{
+  "_note": "Weak 'silver' relevance labels derived from posting titles, used ONLY as a sanity check of the pipeline before human judgments exist. Grade 2 = a posting title matches the resume's target role; grade 1 = an adjacent role; 0 = everything else. Real evaluation uses human ratings (see scripts/make_pool.py and the /label page).",
+  "backend_swe":   {"relevant": ["software", "backend", "back end", "back-end", "full stack", "full-stack"],
+                    "related":  ["devops", "cloud engineer", "data engineer", "qa engineer", "embedded", "developer", "engineer intern"]},
+  "data_science":  {"relevant": ["data scien", "machine learning", "ml engineer", "data science"],
+                    "related":  ["data analyst", "data engineer", "data intern", "analytics", "ai "]},
+  "frontend_web":  {"relevant": ["frontend", "front end", "front-end", "web developer", "ui developer", "full stack", "full-stack"],
+                    "related":  ["ux", "ui", "software", "ios", "android", "web designer", "graphic designer"]},
+  "data_analyst":  {"relevant": ["data analyst", "business analyst", "analytics", "reporting analyst", "bi analyst"],
+                    "related":  ["financial analyst", "data scien", "data intern", "product manager", "data engineer"]},
+  "marketing":     {"relevant": ["marketing"],
+                    "related":  ["graphic designer", "sales", "social media", "content", "communications", "customer service"]}
+}

@@ -1,0 +1,25 @@
+SAMPLE RESUME (fictional) - Backend / Software Engineering Intern candidate
+
+EDUCATION
+B.S. Computer Science, expected May 2027 - GPA 3.6
+Coursework: Data Structures, Algorithms, Operating Systems, Databases, Distributed Systems, Text Information Systems
+
+SKILLS
+Languages: Python, Java, Go, SQL, Bash
+Frameworks & tools: Flask, FastAPI, Spring Boot, PostgreSQL, Redis, Docker, Git, GitHub Actions, Linux, AWS (EC2, S3)
+
+EXPERIENCE
+Software Engineering Intern, regional logistics company (Summer 2026)
+- Built REST APIs in Flask for the shipment-tracking service used by 40 warehouses
+- Cut p95 request latency from 800 ms to 220 ms by adding Redis caching and fixing N+1 SQL queries
+- Wrote unit and integration tests with pytest; raised coverage from 45% to 80%
+- Containerized three services with Docker and set up a GitHub Actions pipeline for automatic deploys
+
+Undergraduate Course Assistant, Data Structures (2025 - present)
+- Hold weekly office hours and grade programming assignments in Java
+
+PROJECTS
+Campus Ride Share - Go, PostgreSQL, Docker
+- Designed the database schema and a matching service that pairs riders by route and time
+Distributed Key-Value Store - Java
+- Implemented Raft leader election and log replication; tested under simulated network partitions

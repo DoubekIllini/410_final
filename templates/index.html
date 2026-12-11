@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Which postings actually fit your resume?</h1>
+  <p>JobFit ranks job postings against your resume with a mix of exact keyword matching (BM25) and
+     meaning-based matching (sentence embeddings), then shows which required skills you are missing.</p>
+</section>
+
+<form class="card form" action="{{ url_for('rank') }}" method="post" enctype="multipart/form-data">
+  <div class="grid2">
+    <fieldset>
+      <legend>1. Your resume</legend>
+      <label class="field">Upload (.pdf, .docx, .txt)
+        <input type="file" name="resume_file" accept=".pdf,.docx,.txt,.md">
+      </label>
+      <label class="field">…or paste it
+        <textarea name="resume_text" rows="9" placeholder="Paste your resume text here"></textarea>
+      </label>
+      {% if samples %}
+      <label class="field">…or try a sample resume
+        <select name="sample">
+          <option value="">(none)</option>
+          {% for name in samples %}<option value="{{ name }}"{% if loop.first %} selected{% endif %}>{{ name.replace('_', ' ') }}</option>{% endfor %}
+        </select>
+      </label>
+      <p class="hint">Upload or pasted text takes priority over the sample.</p>
+      {% endif %}
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Job postings</legend>
+      <label class="radio"><input type="radio" name="postings_source" value="corpus" checked>
+        Built-in corpus ({{ n_corpus }} public LinkedIn postings)</label>
+      <label class="radio"><input type="radio" name="postings_source" value="upload">
+        Upload a file (.jsonl / .json / .csv with title + description, or .txt)</label>
+      <input type="file" name="postings_file" accept=".jsonl,.json,.csv,.txt">
+      <label class="radio"><input type="radio" name="postings_source" value="paste">
+        Paste postings, separated by a line of <code>---</code> (first line = title)</label>
+      <textarea name="postings_text" rows="6" placeholder="Backend Engineer Intern&#10;We are looking for...&#10;---&#10;Data Analyst&#10;..."></textarea>
+
+      <legend class="sub">3. Options</legend>
+      <div class="options">
+        <label class="field">Method
+          <select name="method">
+            <option value="hybrid" selected>Hybrid (BM25 + embeddings)</option>
+            <option value="bm25">BM25 only</option>
+            <option value="embedding">Embeddings only</option>
+            <option value="rrf">Reciprocal-rank fusion</option>
+          </select>
+        </label>
+        <label class="field">Keyword weight &alpha; <output id="aout">0.5</output>
+          <input type="range" name="alpha" min="0" max="1" step="0.1" value="0.5"
+                 oninput="document.getElementById('aout').value=this.value">
+        </label>
+        <label class="field">Show top
+          <input type="number" name="top_k" value="10" min="1" max="50">
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="entry_only" checked> Hide senior / staff / director roles</label>
+    </fieldset>
+  </div>
+  <button class="btn" type="submit">Rank postings</button>
+  <p class="hint">The first run loads the embedding model and may take a few seconds.</p>
+</form>
+{% endblock %}

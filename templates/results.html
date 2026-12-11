@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}JobFit results{% endblock %}
+{% block content %}
+<section class="summary card">
+  <div>
+    <h1>Top {{ matches|length }} of {{ n_postings }} postings</h1>
+    <p class="muted">Method: <b>{{ {'hybrid': 'Hybrid', 'bm25': 'BM25', 'embedding': 'Embeddings', 'rrf': 'Reciprocal-rank fusion'}[method] }}</b>
+      {% if method == 'hybrid' %}(&alpha; = {{ alpha }} keyword, {{ '%.1f'|format(1 - alpha) }} meaning){% endif %}
+      {% if entry_only %}&middot; senior roles hidden{% endif %}
+      &middot; {{ '%.1f'|format(elapsed) }}s</p>
+    <p class="muted small">Skills found on your resume:</p>
+    <div class="chips">{% for s in resume_skills %}<span class="chip have">{{ s }}</span>{% else %}<span class="muted">none recognized</span>{% endfor %}</div>
+  </div>
+  {% if fixes %}
+  <div class="fix">
+    <h2>What to fix before applying</h2>
+    <p class="muted small">Skills most often missing across these postings</p>
+    <ol>
+      {% for name, count, imp in fixes %}
+      <li><b>{{ name }}</b> <span class="muted">&mdash; missing in {{ count }} of {{ matches|length }}{% if imp == 3 %}, listed as required{% elif imp == 2 %}, listed as preferred{% endif %}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+
+{% for m in matches %}
+<article class="card match">
+  <div class="match-head">
+    <div class="rank">{{ m.rank }}</div>
+    <div class="title">
+      <h2>{% if m.posting.url %}<a href="{{ m.posting.url }}" target="_blank" rel="noopener">{{ m.posting.title }}</a>{% else %}{{ m.posting.title }}{% endif %}</h2>
+      <p class="muted">{{ m.posting.company or 'Company not listed' }}{% if m.posting.location %} &middot; {{ m.posting.location }}{% endif %}{% if m.posting.extra.experience_level %} &middot; {{ m.posting.extra.experience_level }}{% endif %}</p>
+    </div>
+    <div class="scores">
+      {% set cov = m.skills.coverage if m.skills else None %}
+      <div class="meter"><span>Keyword match</span><div class="bar"><i style="width: {{ (m.bm25_norm * 100)|round }}%"></i></div><b>{{ (m.bm25_norm * 100)|round|int }}</b></div>
+      {% if m.embedding_norm is not none %}
+      <div class="meter"><span>Meaning match</span><div class="bar"><i style="width: {{ (m.embedding_norm * 100)|round }}%"></i></div><b>{{ (m.embedding_norm * 100)|round|int }}</b></div>
+      {% endif %}
+      {% if cov is not none %}
+      <div class="meter"><span>Skill coverage</span><div class="bar"><i style="width: {{ (cov * 100)|round }}%"></i></div><b>{{ (cov * 100)|round|int }}%</b></div>
+      {% endif %}
+      <p class="tiny muted">Keyword and meaning are relative to the other postings (100 = best).</p>
+    </div>
+  </div>
+
+  <div class="grid2 why">
+    <div>
+      <h3>Why it matches</h3>
+      {% if m.keywords %}
+      <p class="small muted">Shared keywords (BM25)</p>
+      <div class="chips">{% for w, s in m.keywords %}<span class="chip kw">{{ w }}</span>{% endfor %}</div>
+      {% endif %}
+      {% if m.semantic_pairs %}
+      <p class="small muted">Similar meaning (embeddings)</p>
+      <ul class="pairs">
+        {% for p in m.semantic_pairs %}
+        <li>
+          <div class="req">Posting: &ldquo;{{ p.requirement|truncate(170) }}&rdquo;</div>
+          <div class="res">Your resume: &ldquo;{{ p.resume_line|truncate(170) }}&rdquo;</div>
+          <div class="tiny muted">similarity {{ '%.2f'|format(p.similarity) }}{% if p.different_wording %} &middot; <b>different wording, same idea</b>{% endif %}</div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <div>
+      <h3>Skills in this posting</h3>
+      {% if m.skills and m.skills.items %}
+        {% if m.skills.missing %}
+        <p class="small muted">Missing from your resume</p>
+        <div class="chips">{% for s in m.skills.missing %}<span class="chip miss imp-{{ s.skill.importance }}" title="{{ s.skill.importance }}: {{ s.skill.evidence|truncate(200) }}">{{ s.skill.name }}{% if s.skill.importance != 'mentioned' %}<small>{{ s.skill.importance }}</small>{% endif %}</span>{% endfor %}</div>
+        {% endif %}
+        {% if m.skills.related %}
+        <p class="small muted">Related experience</p>
+        <div class="chips">{% for s in m.skills.related %}<span class="chip rel" title="{{ s.note }}">{{ s.skill.name }}<small>{{ s.note|truncate(60) }}</small></span>{% endfor %}</div>
+        {% endif %}
+        {% if m.skills.have %}
+        <p class="small muted">You have</p>
+        <div class="chips">{% for s in m.skills.have %}<span class="chip have" title="{{ s.skill.importance }}">{{ s.skill.name }}</span>{% endfor %}</div>
+        {% endif %}
+      {% else %}
+        <p class="muted">No specific skills recognized in this posting.</p>
+      {% endif %}
+    </div>
+  </div>
+  <details>
+    <summary>Full posting</summary>
+    <div class="posting-text">{{ clean_text(m.posting.description) }}</div>
+  </details>
+</article>
+{% endfor %}
+<p><a class="btn secondary" href="{{ url_for('index') }}">&larr; Try another resume</a></p>
+{% endblock %}

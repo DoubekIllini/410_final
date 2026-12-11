@@ -1,0 +1,25 @@
+SAMPLE RESUME (fictional) - Data Science / Machine Learning Intern candidate
+
+EDUCATION
+B.S. Statistics and Computer Science, expected May 2027
+
+SKILLS
+Python (pandas, NumPy, scikit-learn, PyTorch, Hugging Face transformers), SQL, R, Jupyter, Git
+Machine learning: classification, regression, gradient boosting (XGBoost), deep learning, NLP
+Statistics: hypothesis testing, A/B testing, Bayesian inference, experimental design
+
+EXPERIENCE
+Data Science Intern, online retailer (Summer 2026)
+- Trained a gradient-boosted churn model on 2M customer records; improved recall by 12 points over the rule-based baseline
+- Designed and analyzed an A/B test of a new checkout flow and presented results to the product team
+- Wrote SQL queries against the Snowflake warehouse to build weekly feature tables
+
+Undergraduate Researcher, NLP lab (2025 - present)
+- Fine-tuned BERT-style transformer models for sentiment classification of product reviews
+- Built an evaluation pipeline reporting precision, recall and F1 across 5 domains
+
+PROJECTS
+Paper Recommender - Python, sentence embeddings, FAISS
+- Recommends related research papers using embedding similarity; evaluated with NDCG@10
+Housing Price Prediction - scikit-learn
+- Feature engineering and cross-validated regression models; reached RMSE within 8% of the median price

@@ -1,0 +1,23 @@
+SAMPLE RESUME (fictional) - Frontend / Web Developer Intern candidate
+
+EDUCATION
+B.S. Information Sciences, minor in Graphic Design, expected December 2026
+
+SKILLS
+JavaScript, TypeScript, HTML, CSS, React, Next.js, Redux, Node.js, Express.js, Tailwind CSS
+Figma, responsive design, web accessibility (WCAG), Jest, Cypress, Git
+
+EXPERIENCE
+Web Developer Intern, university marketing office (2025 - 2026)
+- Rebuilt the admissions website in React and Next.js; page load time dropped by 35%
+- Turned designers' Figma mockups into reusable UI components and a shared design system
+- Fixed WCAG accessibility issues found in an audit (color contrast, keyboard navigation, alt text)
+
+Freelance Web Developer (2024 - present)
+- Built responsive websites for four small businesses, including a booking form backed by a Node.js/Express API
+
+PROJECTS
+Study Group Finder - TypeScript, React, Firebase
+- Real-time web app where students create and join study sessions; 300+ users in the first semester
+Portfolio site - Next.js, Tailwind CSS
+- Personal site with blog and project gallery; Lighthouse performance score 98

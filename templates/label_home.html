@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Rate relevance{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Rate posting relevance</h1>
+  <p>These ratings are the ground truth for evaluating JobFit. For each sample resume you'll see a set of
+     postings (in random order, without any system scores). Rate how good a fit each posting is for
+     <b>that</b> candidate:</p>
+  <ul>
+    <li><b>2 &mdash; Very relevant:</b> the candidate is a strong fit and should apply.</li>
+    <li><b>1 &mdash; Somewhat relevant:</b> adjacent role, or a fit with notable gaps.</li>
+    <li><b>0 &mdash; Not relevant:</b> wrong field or clearly not a fit.</li>
+  </ul>
+  {% if not pool %}
+    <p class="warn">No rating pool yet. Run <code>python scripts/make_pool.py</code> first.</p>
+  {% else %}
+  <form method="get" action="{{ url_for('label_home') }}" class="inline">
+    <label>Your name (used for your ratings file) <input name="rater" value="{{ rater }}" required pattern="[A-Za-z0-9_\- ]+"></label>
+    <button class="btn" type="submit">Continue</button>
+  </form>
+  {% if rater %}
+  <table class="table">
+    <tr><th>Resume</th><th>Rated</th><th></th></tr>
+    {% for rid, rows in pool.items() %}
+    <tr><td>{{ rid.replace('_', ' ') }}</td><td>{{ progress[rid] }} / {{ rows|length }}</td>
+        <td><a class="btn small" href="{{ url_for('label_item', rater=rater, resume_id=rid) }}">{% if progress[rid] >= rows|length %}Review{% elif progress[rid] %}Continue{% else %}Start{% endif %}</a></td></tr>
+    {% endfor %}
+  </table>
+  <p class="muted small">Ratings save to <code>data/judgments/{{ rater }}.csv</code> as you go.</p>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
